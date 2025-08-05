@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* fehér */
+    --foreground: 222 47% 11%; /* sötétszürke szöveg */
+
+    --card: 0 0% 100%; /* fehér kártya */
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 98%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 142 76% 36%; /* zöld */
+    --primary-foreground: 0 0% 100%; /* fehér szöveg a zölden */
+
+    --secondary: 142 30% 96%; /* halványzöld háttér */
+    --secondary-foreground: 142 76% 36%;
+
+    --muted: 210 16% 93%; /* világos szürke */
+    --muted-foreground: 222 20% 50%;
+
+    --accent: 142 40% 90%; /* világos zöldes */
+    --accent-foreground: 142 76% 36%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 16% 85%; /* világos szürke border */
+    --input: 210 16% 85%;
+    --ring: 142 76% 36%;
+
+    /* Success colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Modern gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 86% 28%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(142 30% 96%));
+    --gradient-accent: linear-gradient(90deg, hsl(142 40% 90%), hsl(210 16% 93%));
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -15px hsl(142 76% 36% / 0.15);
+    --shadow-card: 0 4px 20px -8px hsl(0 0% 0% / 0.08);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 142 76% 36%;
+    --sidebar-primary: 142 76% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 142 30% 96%;
+    --sidebar-accent-foreground: 142 76% 36%;
+    --sidebar-border: 210 16% 85%;
+    --sidebar-ring: 142 76% 36%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 355 100% 97%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 142 72% 29%;
+    
+    /* Success colors */
+    --success: 142 76% 36%;
+    --success-foreground: 355 100% 97%;
+
+    /* Modern gradients for dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 86% 28%));
+    --gradient-card: linear-gradient(135deg, hsl(222.2 84% 4.9%), hsl(222.2 84% 6.5%));
+    --gradient-accent: linear-gradient(90deg, hsl(217.2 32.6% 17.5%), hsl(222.2 84% 4.9%));
+
+    /* Shadows for dark mode */
+    --shadow-elegant: 0 10px 40px -15px hsl(142 76% 36% / 0.4);
+    --shadow-card: 0 4px 20px -8px hsl(0 0% 0% / 0.6);
+    
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .magic-input {
+    @apply w-full px-6 py-4 text-xl rounded-2xl border-2 border-border 
+           bg-card/80 backdrop-blur-sm text-foreground placeholder:text-muted-foreground
+           focus:border-primary focus:ring-4 focus:ring-primary/20 
+           transition-all duration-300 outline-none
+           shadow-[var(--shadow-card)];
+  }
+
+  .magic-input:focus {
+    @apply scale-[1.02] shadow-[var(--shadow-elegant)];
+  }
+
+  .expense-card {
+    @apply bg-card border border-border rounded-xl p-4 
+           shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elegant)]
+           transition-all duration-300 hover:scale-[1.02];
+  }
+
+  .category-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
+           bg-primary/20 text-primary border border-primary/30;
+  }
+
+  .success-animation {
+    @apply animate-[scale-in_0.3s_ease-out,fade-in_0.3s_ease-out];
+  }
+
+  .gradient-bg {
+    background: var(--gradient-primary);
+    padding-top: 0.5rem; /* 8px */
+    padding-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  @media (min-width: 768px) {
+    .gradient-bg {
+      padding-top: 0.75rem; /* 12px */
+      padding-bottom: 0.75rem;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* Scrollbar styling */
+  .overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 3px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-foreground));
+  }
+}
